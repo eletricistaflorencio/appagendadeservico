@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0">
+    <title>Florêncio Eletricista - Sistema Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0a0f1e;
+            color: #eef2ff;
+            padding: 12px;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: linear-gradient(135deg, #0f172a, #0a0f1e);
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #f59e0b;
+        }
+        h1 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .subtitle {
+            color: #fbbf24;
+            font-size: 0.6rem;
+            margin-top: -2px;
+        }
+        .offline-badge {
+            background: #1f2937;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        /* MENU PRINCIPAL - BOTÕES AJUSTADOS */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .big-btn {
+            background: #111827;
+            border: 1.5px solid #f59e0b;
+            border-radius: 18px;
+            padding: 12px 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #e2e8ff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .big-btn:active { transform: scale(0.96); background: #1e2a3a; }
+        .big-btn.whatsapp { border-color: #25D366; color: #25D366; }
+        .big-btn.calculator { border-color: #3b82f6; color: #3b82f6; }
+        .big-btn.finance { border-color: #10b981; color: #10b981; }
+
+        /* MODAIS - AJUSTADOS PARA NÃO ULTRAPASSAR */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: #0f172a;
+            border-radius: 24px;
+            width: 95%;
+            max-width: 500px;
+            margin: 15px auto;
+            padding: 18px 16px;
+            border: 1.5px solid #f59e0b;
+        }
+        .modal-content h2 {
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            border-left: 4px solid #f59e0b;
+            padding-left: 12px;
+            color: #fbbf24;
+        }
+        .close-modal {
+            float: right;
+            font-size: 26px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0 8px;
+        }
+        
+        /* FORMULÁRIOS - COMPACTOS */
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #fbbf24; font-size: 0.8rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: #1e293b;
+            border: 1px solid #f59e0b;
+            border-radius: 16px;
+            color: white;
+            font-size: 0.85rem;
+        }
+        button {
+            background: #f59e0b;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #0a0f1e;
+            margin-top: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .btn-secondary { background: #334155; color: white; }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-info { background: #3b82f6; color: white; }
+        
+        /* CARDS E LISTAS */
+        .card-item {
+            background: #1e293b;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 16px;
+            border-left: 3px solid #f59e0b;
+            font-size: 0.8rem;
+            word-break: break-word;
+        }
+        .dashboard-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 12px;
+            border-radius: 18px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .dashboard-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        .finance-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #334155;
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .material-lista-item {
+            background: #1e293b;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .material-quantidade {
+            background: #f59e0b;
+            color: #0a0f1e;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .search-box input { flex: 1; min-width: 120px; }
+        .search-box button { margin-top: 0; padding: 10px 14px; }
+        .material-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .material-row input { flex: 1; min-width: 60px; padding: 8px; font-size: 0.75rem; }
+        
+        /* CALCULADORA */
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .calc-btn {
+            background: #1e293b;
+            border: 1px solid #475569;
+            padding: 12px;
+            font-size: 1.1rem;
+            border-radius: 14px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .calc-btn:active { background: #f59e0b; color: #0a0f1e; }
+        .calc-display {
+            background: #1e293b;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1.8rem;
+            text-align: right;
+            font-family: monospace;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+        
+        /* CHECKLIST */
+        .checklist-section {
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            margin: 6px 0;
+            background: #1e293b;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .checklist-item input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #10b981;
+        }
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin: 0;
+        }
+        .checklist-progress {
+            background: #1e293b;
+            border-radius: 20px;
+            height: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .checklist-progress-bar {
+            background: #10b981;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .assinatura-area {
+            border: 1.5px dashed #f59e0b;
+            padding: 12px;
+            text-align: center;
+            border-radius: 18px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .total-materiais { background: #f59e0b; color: #0a0f1e; padding: 10px; border-radius: 16px; font-weight: bold; text-align: center; margin: 10px 0; font-size: 0.8rem; }
+        .contatos-rapidos { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+        .contato-chip { background: #25D366; color: #0a0f1e; padding: 5px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: bold; cursor: pointer; }
+        hr { border-color: #f59e0b; margin: 12px 0; }
+        footer { text-align: center; font-size: 0.6rem; margin-top: 25px; color: #f59e0b; }
+        .result-box { background: #0f172a; border: 1px solid #f59e0b; padding: 12px; border-radius: 16px; margin: 10px 0; font-size: 0.8rem; line-height: 1.5; }
+        .fornecedor-box { background: #1e293b; padding: 12px; border-radius: 18px; margin: 12px 0; }
+        
+        /* GRID RESPONSIVA */
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .menu-grid { gap: 8px; }
+            .big-btn { font-size: 0.7rem; padding: 10px 2px; white-space: normal; word-break: keep-all; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>⚡ Florêncio</h1>
+            <div class="subtitle">Eletricista Profissional</div>
+        </div>
+        <div class="offline-badge">📴 OFFLINE</div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="big-btn" onclick="abrirModal('servicoModal')">🔧 Serviços</div>
+        <div class="big-btn" onclick="abrirModal('eletricoModal')">⚡ Cálculo</div>
+        <div class="big-btn" onclick="abrirModal('mercadoModal')">📊 Mercado</div>
+        <div class="big-btn" onclick="abrirModal('orcamentoModal')">💰 Orçamento</div>
+        <div class="big-btn" onclick="abrirModal('agendaModal')">📅 Agenda</div>
+        <div class="big-btn" onclick="abrirModal('reciboModal')">🧾 Recibo</div>
+        <div class="big-btn" onclick="abrirModal('materiaisModal')">🧱 Materiais</div>
+        <div class="big-btn whatsapp" onclick="abrirModal('whatsappModal')">📱 WhatsApp</div>
+        <div class="big-btn calculator" onclick="abrirModal('calculadoraModal')">🧮 Calc</div>
+        <div class="big-btn finance" onclick="abrirModal('dashboardModal')">📈 Dash</div>
+        <div class="big-btn finance" onclick="abrirModal('faturamentoModal')">💰 Fat</div>
+        <div class="big-btn finance" onclick="abrirModal('fechamentoModal')">📅 Fech</div>
+    </div>
+    <footer>✅ Checklist integrado • Sistema testado</footer>
+</div>
+
+<!-- MODAL SERVIÇOS COM CHECKLIST -->
+<div id="servicoModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharModal('servicoModal')">&times;</button>
+        <h2>🔧 Serviços</h2>
+        <div class="form-group"><label>📋 Obra</label><input type="text" id="servicoNome" placeholder="Ex: Residência Silva"></div>
+        <div class="form-group"><label>👤 Cliente</label><input type="text" id="servicoCliente"></div>
+        <div class="form-group"><label>📱 WhatsApp</label><input type="tel" id="servicoWhatsApp" placeholder="11999999999"></div>
+        <div class="form-group"><label>📍 Endereço</label><input type="text" id="servicoEndereco"></div>
+        <div class="form-group"><label>📅 Data</label><input type="date" id="servicoDataInicio"></div>
+        <div class="form-group"><label>📌 Status</label><select id="servicoStatus"><option>Planejamento</option><option>Em andamento</option><option>Concluído</option></select></div>
+        <div class="form-group"><label>💰 Valor (R$)</label><input type="number" id="servicoValor" placeholder="0,00"></div>
+        
+        <div class="checklist-section">
+            <h3>✅ Checklist</h3>
+            <div id="servicoChecklist"></div>
+            <div class="checklist-progress"><div class="checklist-progress-bar" id="servicoChecklistProgress"></div></div>
+            <div id="servicoChecklistPercent" style="text-align:center; margin-top:5px; font-size:0.7rem">0%</div>
+        </div>
+        
+        <button onclick="salvarServico()">💾 Salvar</button>
+        <button onclick="listarServicos()" class="btn-secondary">📋 Listar</button>
+        <div id="listaServicosDiv"></div>
+    </div>
+</div>
+
+<!-- MODAL MATERIAIS -->
+<div id="materiaisModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharModal('materiaisModal')">&times;</button>
+        <h2>🧱 Materiais da Obra</h2>
+        
+        <div class="form-group"><label>🏗️ Obra</label><input type="text" id="obraNome" placeholder="Ex: Residência Silva"></div>
+        <div class="form-group"><label>📅 Data</label><input type="date" id="dataCompra"></div>
+        
+        <div class="form-group">
+            <label>➕ Adicionar</label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <input type="text" id="novoMaterialNome" placeholder="Material" style="flex:2">
+                <input type="number" id="novoMaterialQtd" placeholder="Qtd" style="width:70px">
+                <button onclick="adicionarMaterialLista()" class="btn-success" style="margin-top:0; padding:8px 12px">+</button>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>📋 Rápidos</label>
+            <div id="materiaisRapidosLista" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+        
+        <hr>
+        <h3>📦 Lista</h3>
+        <div id="listaMateriaisObra"></div>
+        <div class="total-materiais" id="totalMateriaisObra">Total: 0 itens</div>
+        
+        <div class="fornecedor-box">
+            <label>📱 Fornecedor</label>
+            <input type="tel" id="fornecedorWhatsApp" placeholder="11999999999">
+            <button onclick="enviarListaFornecedor()" class="btn-whatsapp" style="width:100%">📤 Enviar Lista</button>
+        </div>
+        
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button onclick="salvarListaMateriais()" class="btn-secondary">💾 Salvar</button>
+            <button onclick="limparListaMateriais()" class="btn-danger">🗑️ Limpar</button>
+            <button onclick="carregarListasSalvas()" class="btn-info">📋 Carregar</button>
+        </div>
+        <div id="listasSalvasDiv" style="margin-top: 12px;"></div>
+    </div>
+</div>
+
+<!-- DEMAIS MODAIS -->
+<div id="eletricoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('eletricoModal')">&times;</button><h2>⚡ Cálculo</h2>
+<div class="form-group"><label>Potência (W)</label><input type="number" id="potenciaCalc"></div>
+<div class="form-group"><label>Tensão (V)</label><input type="number" id="tensaoCalc" value="220"></div>
+<div class="form-group"><label>Distância (m)</label><input type="number" id="distanciaCalc" value="15"></div>
+<div class="form-group"><label>Área (m²)</label><input type="number" id="areaCalc"></div>
+<button onclick="calcularEletrico()">Calcular</button>
+<div id="resultadoCalc" class="result-box"></div>
+<button onclick="gerarMateriaisCalculo()" class="btn-secondary">Gerar Materiais</button></div></div>
+
+<div id="mercadoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('mercadoModal')">&times;</button><h2>📊 Mercado</h2>
+<div class="search-box"><input type="text" id="buscaMaterial" placeholder="Buscar"><button onclick="buscarPrecoMaterial()" class="btn-info">Buscar</button></div>
+<div id="resultadoBuscaMaterial" class="card-item"></div>
+<div id="tabelaPrecosDiv"></div>
+<button onclick="salvarTabelaPrecos()" class="btn-secondary">Salvar</button></div></div>
+
+<div id="orcamentoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('orcamentoModal')">&times;</button><h2>💰 Orçamento</h2>
+<div class="form-group"><label>Cliente</label><input type="text" id="orcCliente"></div>
+<div class="form-group"><label>WhatsApp</label><input type="tel" id="orcTelefone"></div>
+<div class="form-group"><label>Mão de obra (R$)</label><input type="number" id="maoDeObra" value="200"></div>
+<div id="listaMateriaisOrc"></div>
+<button onclick="adicionarMaterialOrc()" class="btn-secondary">+ Material</button>
+<div class="total-materiais">Materiais: R$ <span id="totalMateriaisOrc">0.00</span></div>
+<div class="form-group"><label>Desconto</label><input type="number" id="descontoOrc" value="0"></div>
+<div class="card-item"><strong>TOTAL: R$ <span id="totalOrcamento">0.00</span></strong></div>
+<button onclick="atualizarOrcamento()">Atualizar</button>
+<button onclick="gerarPDFOrcamento()">PDF</button>
+<button onclick="salvarFaturaOrcamento()" class="btn-success">Salvar Fatura</button></div></div>
+
+<div id="agendaModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('agendaModal')">&times;</button><h2>📅 Agenda</h2>
+<div class="form-group"><label>Cliente</label><input type="text" id="agendaCliente"></div>
+<div class="form-group"><label>WhatsApp</label><input type="tel" id="agendaWhatsApp"></div>
+<div class="form-group"><label>Data/Hora</label><input type="datetime-local" id="agendaData"></div>
+<div class="form-group"><label>Status</label><select id="agendaStatus"><option>Agendado</option><option>Confirmado</option><option>Concluído</option></select></div>
+<button onclick="salvarAgenda()">Salvar</button>
+<div id="listaAgendaDiv"></div></div></div>
+
+<div id="reciboModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('reciboModal')">&times;</button><h2>🧾 Recibo</h2>
+<div class="form-group"><label>Cliente</label><input type="text" id="reciboCliente"></div>
+<div class="form-group"><label>WhatsApp</label><input type="tel" id="reciboTelefone"></div>
+<div class="form-group"><label>Serviço</label><textarea id="reciboServico" rows="2"></textarea></div>
+<div class="form-group"><label>Valor</label><input type="number" id="reciboValor"></div>
+<div class="assinatura-area" onclick="assinarRecibo()">✍️ Assinar</div>
+<input type="text" id="assinaturaNome" placeholder="Assinatura">
+<button onclick="gerarPDFRecibo()">PDF</button>
+<button onclick="enviarReciboWhats()" class="btn-whatsapp">WhatsApp</button></div></div>
+
+<div id="whatsappModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('whatsappModal')">&times;</button><h2>📱 WhatsApp</h2>
+<div class="search-box"><input type="text" id="buscaContatoWhats" placeholder="Buscar"><button onclick="buscarContatoWhats()" class="btn-info">Buscar</button></div>
+<div id="contatosRapidosDiv" class="contatos-rapidos"></div>
+<div class="form-group"><label>Número</label><input type="tel" id="whatsNumero" placeholder="11999999999"></div>
+<div class="form-group"><label>Mensagem</label><textarea id="whatsMensagem" rows="3"></textarea></div>
+<button onclick="enviarWhatsApp()" class="btn-whatsapp">Enviar</button>
+<button onclick="setarModeloOrcamento()" class="btn-secondary">Orçamento</button>
+<button onclick="setarModeloRecibo()" class="btn-secondary">Recibo</button></div></div>
+
+<div id="calculadoraModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('calculadoraModal')">&times;</button><h2>🧮 Calculadora</h2>
+<div class="calc-display" id="calcDisplay">0</div>
+<div class="calc-buttons">
+    <div class="calc-btn" onclick="calcClick('7')">7</div><div class="calc-btn" onclick="calcClick('8')">8</div><div class="calc-btn" onclick="calcClick('9')">9</div><div class="calc-btn" onclick="calcClick('/')">÷</div>
+    <div class="calc-btn" onclick="calcClick('4')">4</div><div class="calc-btn" onclick="calcClick('5')">5</div><div class="calc-btn" onclick="calcClick('6')">6</div><div class="calc-btn" onclick="calcClick('*')">×</div>
+    <div class="calc-btn" onclick="calcClick('1')">1</div><div class="calc-btn" onclick="calcClick('2')">2</div><div class="calc-btn" onclick="calcClick('3')">3</div><div class="calc-btn" onclick="calcClick('-')">-</div>
+    <div class="calc-btn" onclick="calcClick('0')">0</div><div class="calc-btn" onclick="calcClick('.')">.</div><div class="calc-btn" onclick="calcClick('=')">=</div><div class="calc-btn" onclick="calcClick('+')">+</div>
+    <div class="calc-btn" onclick="calcClick('C')">C</div><div class="calc-btn" onclick="calcClick('CE')">CE</div>
+</div></div></div>
+
+<div id="dashboardModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('dashboardModal')">&times;</button><h2>📈 Dashboard</h2>
+<div id="dashboardContent"></div>
+<button onclick="atualizarDashboard()" class="btn-success">Atualizar</button></div></div>
+
+<div id="faturamentoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('faturamentoModal')">&times;</button><h2>💰 Faturamento</h2>
+<select id="periodoFatura" onchange="carregarFaturamento()"><option value="mes">Mês</option><option value="ano">Ano</option></select>
+<div id="faturamentoContent"></div>
+<button onclick="gerarRelatorioFatura()" class="btn-secondary">Relatório</button></div></div>
+
+<div id="fechamentoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('fechamentoModal')">&times;</button><h2>📅 Fechamento</h2>
+<input type="month" id="mesFechamentoInput" onchange="carregarFechamentoMensal()">
+<div id="fechamentoContent"></div>
+<button onclick="gerarPDFFechamento()" class="btn-secondary">PDF</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// VARIÁVEIS
+let materiaisObra = [];
+let materiaisBase = [];
+let materiaisOrcamento = [];
+let servicos = [];
+let agenda = [];
+let faturas = [];
+let precosMercado = {};
+let listasSalvas = [];
+
+const checklistItens = ["Verificar disjuntor", "Verificar aterramento", "Verificar fiação", "Testar tomadas", "Testar interruptores", "Verificar iluminação", "Verificar quadro", "Documentar serviço", "Entregar recibo", "Agendar manutenção"];
+let servicoChecklist = [];
+
+// CALCULADORA
+let calcValor = "0";
+let calcOperador = null;
+let calcValorAnterior = null;
+let calcLimparDisplay = false;
+
+// MODAIS
+function abrirModal(id) {
+    document.getElementById(id).style.display = "block";
+    if(id === 'materiaisModal') { renderListaMateriaisObra(); renderMateriaisRapidos(); carregarListasSalvas(); document.getElementById("dataCompra").value = new Date().toISOString().slice(0,10); }
+    if(id === 'agendaModal') renderAgenda();
+    if(id === 'servicoModal') { listarServicos(); renderServicoChecklist(); }
+    if(id === 'dashboardModal') atualizarDashboard();
+    if(id === 'faturamentoModal') carregarFaturamento();
+    if(id === 'fechamentoModal') { document.getElementById("mesFechamentoInput").value = new Date().toISOString().slice(0,7); carregarFechamentoMensal(); }
+    if(id === 'orcamentoModal') { renderMateriaisOrcamento(); calcTotalOrcamento(); }
+    if(id === 'whatsappModal') carregarContatosRapidos();
+}
+function fecharModal(id) { document.getElementById(id).style.display = "none"; }
+window.onclick = function(e) { if(e.target.classList.contains('modal')) e.target.style.display = "none"; }
+
+// CHECKLIST
+function renderServicoChecklist() {
+    let div = document.getElementById("servicoChecklist");
+    if(!div) return;
+    if(servicoChecklist.length === 0) servicoChecklist = checklistItens.map((t,i)=> ({id:i, texto:t, checked:false}));
+    div.innerHTML = servicoChecklist.map(i => `<div class="checklist-item" onclick="toggleChecklistItem(${i.id})"><input type="checkbox" ${i.checked?'checked':''} onclick="event.stopPropagation(); toggleChecklistItem(${i.id})"><label>${i.texto}</label></div>`).join("");
+    let total = servicoChecklist.length, ok = servicoChecklist.filter(i=>i.checked).length;
+    let p = total>0 ? (ok/total)*100 : 0;
+    document.getElementById("servicoChecklistProgress").style.width = p+"%";
+    document.getElementById("servicoChecklistPercent").innerHTML = `${ok}/${total} (${p.toFixed(0)}%)`;
+}
+function toggleChecklistItem(id) { let i = servicoChecklist.find(i=>i.id===id); if(i) { i.checked=!i.checked; renderServicoChecklist(); } }
+
+// SERVIÇOS
+function salvarServico() {
+    let s = { id:Date.now(), nome:document.getElementById("servicoNome").value, cliente:document.getElementById("servicoCliente").value, whatsApp:document.getElementById("servicoWhatsApp").value, endereco:document.getElementById("servicoEndereco").value, dataInicio:document.getElementById("servicoDataInicio").value, status:document.getElementById("servicoStatus").value, valor:parseFloat(document.getElementById("servicoValor").value)||0, checklist:[...servicoChecklist] };
+    if(!s.nome) { alert("Digite o nome!"); return; }
+    servicos.push(s);
+    localStorage.setItem("florencio_servicos", JSON.stringify(servicos));
+    listarServicos();
+    alert("Salvo!");
+    document.getElementById("servicoNome").value = "";
+    document.getElementById("servicoCliente").value = "";
+    document.getElementById("servicoWhatsApp").value = "";
+    document.getElementById("servicoValor").value = "";
+    servicoChecklist = [];
+    renderServicoChecklist();
+}
+function listarServicos() {
+    let div = document.getElementById("listaServicosDiv");
+    if(!div) return;
+    let s = localStorage.getItem("florencio_servicos");
+    if(s) servicos = JSON.parse(s);
+    if(servicos.length===0) { div.innerHTML="<div class='card-item'>Nenhum serviço</div>"; return; }
+    div.innerHTML = "<h3>📋 Últimos</h3>" + servicos.slice(-5).reverse().map(s=>`<div class="card-item" onclick="carregarServicoEdicao(${s.id})"><strong>${s.nome}</strong><br>${s.cliente||"N/A"} | ${s.status} | R$ ${(s.valor||0).toFixed(2)}</div>`).join("");
+}
+function carregarServicoEdicao(id) {
+    let s = servicos.find(s=>s.id===id);
+    if(s) {
+        document.getElementById("servicoNome").value = s.nome;
+        document.getElementById("servicoCliente").value = s.cliente||"";
+        document.getElementById("servicoWhatsApp").value = s.whatsApp||"";
+        document.getElementById("servicoValor").value = s.valor||0;
+        servicoChecklist = s.checklist ? [...s.checklist] : checklistItens.map((t,i)=>({id:i, texto:t, checked:false}));
+        renderServicoChecklist();
+        alert("Carregado!");
+    }
+}
+
+// MATERIAIS
+function adicionarMaterialLista() {
+    let nome = document.getElementById("novoMaterialNome").value;
+    let qtd = parseInt(document.getElementById("novoMaterialQtd").value);
+    if(!nome) { alert("Digite o material!"); return; }
+    if(isNaN(qtd)||qtd<=0) { alert("Quantidade válida!"); return; }
+    materiaisObra.push({id:Date.now(), nome, quantidade:qtd});
+    document.getElementById("novoMaterialNome").value = "";
+    document.getElementById("novoMaterialQtd").value = "";
+    renderListaMateriaisObra();
+}
+function removerMaterialObra(i) { materiaisObra.splice(i,1); renderListaMateriaisObra(); }
+function renderListaMateriaisObra() {
+    let div = document.getElementById("listaMateriaisObra");
+    if(!div) return;
+    if(materiaisObra.length===0) { div.innerHTML="<div class='card-item'>Nenhum material</div>"; document.getElementById("totalMateriaisObra").innerHTML="Total: 0 itens"; return; }
+    let total=0;
+    div.innerHTML = materiaisObra.map((m,i)=>{ total+=m.quantidade; return `<div class="material-lista-item"><span><strong>${m.nome}</strong></span><span class="material-quantidade">${m.quantidade} un</span><button onclick="removerMaterialObra(${i})" class="btn-danger" style="padding:4px 10px">X</button></div>`; }).join("");
+    document.getElementById("totalMateriaisObra").innerHTML = `Total: ${total} itens`;
+}
+function renderMateriaisRapidos() {
+    let div = document.getElementById("materiaisRapidosLista");
+    if(!div) return;
+    let r = ["Cabo 2.5mm","Cabo 4mm","Tomada 10A","Disjuntor","Interruptor","Caixa 4x2"];
+    div.innerHTML = r.map(n=>`<div class="contato-chip" style="background:#f59e0b" onclick="document.getElementById('novoMaterialNome').value='${n}';document.getElementById('novoMaterialQtd').value='10'">+ ${n}</div>`).join("");
+}
+function limparListaMateriais() { if(confirm("Limpar?")) { materiaisObra=[]; renderListaMateriaisObra(); } }
+function salvarListaMateriais() {
+    let nome = document.getElementById("obraNome").value;
+    if(!nome) { alert("Digite o nome da obra!"); return; }
+    if(materiaisObra.length===0) { alert("Adicione materiais!"); return; }
+    listasSalvas.push({id:Date.now(), nome, data:document.getElementById("dataCompra").value, materiais:[...materiaisObra]});
+    localStorage.setItem("florencio_listas_materiais", JSON.stringify(listasSalvas));
+    alert("Lista salva!");
+    carregarListasSalvas();
+}
+function carregarListasSalvas() {
+    let l = localStorage.getItem("florencio_listas_materiais");
+    if(l) listasSalvas = JSON.parse(l);
+    let div = document.getElementById("listasSalvasDiv");
+    if(!div) return;
+    if(listasSalvas.length===0) { div.innerHTML=""; return; }
+    div.innerHTML = "<h3>📋 Salvas</h3>" + listasSalvas.slice(-5).reverse().map(l=>`<div class="material-lista-item" onclick="carregarListaSalva(${l.id})"><div><strong>${l.nome}</strong></div><div>${l.materiais.length} itens</div></div>`).join("");
+}
+function carregarListaSalva(id) {
+    let l = listasSalvas.find(l=>l.id===id);
+    if(l) { materiaisObra = [...l.materiais]; document.getElementById("obraNome").value = l.nome; document.getElementById("dataCompra").value = l.data||new Date().toISOString().slice(0,10); renderListaMateriaisObra(); alert(`Lista "${l.nome}" carregada!`); }
+}
+function enviarListaFornecedor() {
+    let fone = document.getElementById("fornecedorWhatsApp").value;
+    let obra = document.getElementById("obraNome").value;
+    if(!fone) { alert("Digite o WhatsApp!"); return; }
+    if(materiaisObra.length===0) { alert("Adicione materiais!"); return; }
+    let msg = `*LISTA DE MATERIAIS - ${obra||"OBRA"}*\n📅 ${new Date().toLocaleDateString()}\n\n📦 MATERIAIS:\n`;
+    for(let m of materiaisObra) msg += `• ${m.nome}: ${m.quantidade} un\n`;
+    msg += `\n---\nFlorêncio Eletricista`;
+    let n = fone.replace(/\D/g,'');
+    if(n.length<10) { alert("Número inválido!"); return; }
+    window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// OUTRAS FUNÇÕES
+function calcularEletrico() {
+    let p = parseFloat(document.getElementById("potenciaCalc").value);
+    let t = parseFloat(document.getElementById("tensaoCalc").value);
+    if(!p||!t) { alert("Informe potência e tensão!"); return; }
+    let c = p/t;
+    let d = Math.ceil(c*1.25);
+    let bit = c<=20?"2.5mm²":c<=32?"4mm²":"6mm²";
+    document.getElementById("resultadoCalc").innerHTML = `Corrente: ${c.toFixed(1)}A<br>Disjuntor: ${d}A<br>Cabo: ${bit}`;
+    window.ultimoCalc = {c,d,bit};
+}
+function gerarMateriaisCalculo() { if(window.ultimoCalc) { materiaisObra.push({nome:`Cabo ${window.ultimoCalc.bit}`, quantidade:30}); materiaisObra.push({nome:`Disjuntor ${window.ultimoCalc.d}A`, quantidade:1}); renderListaMateriaisObra(); alert("Adicionado!"); fecharModal('eletricoModal'); abrirModal('materiaisModal'); } else alert("Calcule primeiro!"); }
+function salvarAgenda() { let c=document.getElementById("agendaCliente").value, d=document.getElementById("agendaData").value; if(!c||!d){alert("Preencha!");return;} agenda.push({c,d,whats:document.getElementById("agendaWhatsApp").value,status:document.getElementById("agendaStatus").value}); localStorage.setItem("florencio_agenda",JSON.stringify(agenda)); renderAgenda(); alert("Salvo!"); }
+function renderAgenda() { let div=document.getElementById("listaAgendaDiv"); if(!div)return; let a=localStorage.getItem("florencio_agenda"); if(a)agenda=JSON.parse(a); if(agenda.length===0){div.innerHTML="<div class='card-item'>Nenhum</div>";return;} div.innerHTML=agenda.map(a=>`<div class="card-item"><strong>${a.c}</strong> - ${a.d}<br>Status: ${a.status}</div>`).join(""); }
+function assinarRecibo() { let n=prompt("Nome"); if(n) document.getElementById("assinaturaNome").value=n; }
+function gerarPDFRecibo() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("RECIBO",20,20); d.text(`Cliente: ${document.getElementById("reciboCliente").value}`,20,45); d.text(`Valor: R$ ${document.getElementById("reciboValor").value}`,20,60); d.save("recibo.pdf"); }
+function enviarReciboWhats() { let t=document.getElementById("reciboTelefone").value; if(t) window.open(`https://wa.me/${t.replace(/\D/g,'')}?text=${encodeURIComponent("Recibo serviço elétrico")}`,'_blank'); else alert("Telefone!"); }
+function renderMateriaisOrcamento() { let div=document.getElementById("listaMateriaisOrc"); if(!div)return; if(materiaisOrcamento.length===0) div.innerHTML="<div class='card-item'>Nenhum</div>"; else div.innerHTML=materiaisOrcamento.map((m,i)=>`<div class="material-row"><input type="text" value="${m.nome}" id="matNome${i}" style="flex:2"><input type="number" value="${m.quantidade}" id="matQtd${i}" style="flex:1"><input type="number" value="${m.preco}" id="matPreco${i}" step="0.01" style="flex:1"><button onclick="removerMaterialOrc(${i})" class="btn-danger">X</button></div>`).join(""); }
+function adicionarMaterialOrc() { materiaisOrcamento.push({nome:"Novo",quantidade:1,preco:0}); renderMateriaisOrcamento(); }
+function removerMaterialOrc(i) { materiaisOrcamento.splice(i,1); renderMateriaisOrcamento(); calcTotalOrcamento(); }
+function calcTotalOrcamento() { let total=materiaisOrcamento.reduce((s,m)=>s+(m.quantidade||1)*(m.preco||0),0); document.getElementById("totalMateriaisOrc").innerText=total.toFixed(2); let geral=total+(parseFloat(document.getElementById("maoDeObra").value)||0)-(parseFloat(document.getElementById("descontoOrc").value)||0); document.getElementById("totalOrcamento").innerText=geral.toFixed(2); }
+function atualizarOrcamento() { for(let i=0;i<materiaisOrcamento.length;i++){ let n=document.getElementById(`matNome${i}`); let q=document.getElementById(`matQtd${i}`); let p=document.getElementById(`matPreco${i}`); if(n) materiaisOrcamento[i].nome=n.value; if(q) materiaisOrcamento[i].quantidade=parseFloat(q.value)||0; if(p) materiaisOrcamento[i].preco=parseFloat(p.value)||0; } calcTotalOrcamento(); }
+function gerarPDFOrcamento() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("ORÇAMENTO",20,20); d.text(`Cliente: ${document.getElementById("orcCliente").value}`,20,45); d.text(`Total: R$ ${document.getElementById("totalOrcamento").innerText}`,20,60); d.save("orcamento.pdf"); }
+function atualizarDashboard() { let f=localStorage.getItem("florencio_faturas"); if(f)faturas=JSON.parse(f); let total=faturas.reduce((s,f)=>s+f.valor,0); document.getElementById("dashboardContent").innerHTML=`<div class="dashboard-card"><div class="dashboard-value">R$ ${total.toFixed(2)}</div><div class="dashboard-label">Total</div></div><div class="dashboard-card"><div class="dashboard-value">${servicos.length}</div><div class="dashboard-label">Serviços</div></div>`; }
+function carregarFaturamento() { let f=localStorage.getItem("florencio_faturas"); if(f)faturas=JSON.parse(f); let total=faturas.reduce((s,f)=>s+f.valor,0); document.getElementById("faturamentoContent").innerHTML=`<div class="dashboard-card"><div class="dashboard-value">R$ ${total.toFixed(2)}</div></div>`; }
+function carregarFechamentoMensal() { let f=localStorage.getItem("florencio_faturas"); if(f)faturas=JSON.parse(f); let total=faturas.reduce((s,f)=>s+f.valor,0); document.getElementById("fechamentoContent").innerHTML=`<div class="dashboard-card"><div class="dashboard-value">R$ ${total.toFixed(2)}</div></div>`; }
+function salvarFaturaOrcamento() { let c=document.getElementById("orcCliente").value, t=parseFloat(document.getElementById("totalOrcamento").innerText); if(!c){alert("Cliente!");return;} faturas.push({id:Date.now(),cliente:c,valor:t,data:new Date().toISOString().slice(0,10),status:"Pendente"}); localStorage.setItem("florencio_faturas",JSON.stringify(faturas)); alert("Fatura salva!"); }
+function gerarRelatorioFatura() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("RELATÓRIO",20,20); d.save("relatorio.pdf"); }
+function gerarPDFFechamento() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("FECHAMENTO",20,20); d.save("fechamento.pdf"); }
+function buscarPrecoMaterial() { let b=document.getElementById("buscaMaterial").value.toLowerCase(); let e=Object.entries(precosMercado).filter(([n])=>n.toLowerCase().includes(b)); document.getElementById("resultadoBuscaMaterial").innerHTML=e.length?e.map(([n,p])=>`<div>📌 ${n}: R$ ${p.toFixed(2)}</div>`).join(""):"<div>❌ Não encontrado</div>"; }
+function salvarTabelaPrecos() { localStorage.setItem("florencio_precos",JSON.stringify(precosMercado)); alert("Salvo!"); }
+function buscarContatoWhats() { let b=document.getElementById("buscaContatoWhats").value.toLowerCase(); let clis=[]; for(let s of servicos) if(s.cliente) clis.push({nome:s.cliente,telefone:s.whatsApp}); let r=clis.filter(c=>c.nome.toLowerCase().includes(b)); document.getElementById("contatosRapidosDiv").innerHTML=r.slice(0,5).map(c=>`<div class="contato-chip" onclick="document.getElementById('whatsNumero').value='${c.telefone}'">📱 ${c.nome}</div>`).join(""); }
+function carregarContatosRapidos() { let clis=[]; for(let s of servicos) if(s.cliente && s.whatsApp) clis.push({nome:s.cliente,telefone:s.whatsApp}); document.getElementById("contatosRapidosDiv").innerHTML=clis.slice(0,6).map(c=>`<div class="contato-chip" onclick="document.getElementById('whatsNumero').value='${c.telefone}'">📱 ${c.nome}</div>`).join(""); }
+function enviarWhatsApp() { let n=document.getElementById("whatsNumero").value.replace(/\D/g,''); let m=document.getElementById("whatsMensagem").value; if(!n||!m){alert("Preencha!");return;} window.open(`https://wa.me/${n}?text=${encodeURIComponent(m)}`,'_blank'); }
+function setarModeloOrcamento() { document.getElementById("whatsMensagem").value="Olá! Faço orçamentos elétricos sem compromisso. Aguardo contato! ⚡"; }
+function setarModeloRecibo() { document.getElementById("whatsMensagem").value="Serviço concluído! Obrigado pela confiança! 🧾"; }
+function atualizarDisplayCalc() { document.getElementById("calcDisplay").innerText = calcValor; }
+function calcClick(v) {
+    if(v==='C'){ calcValor="0"; calcOperador=null; calcValorAnterior=null; calcLimparDisplay=false; atualizarDisplayCalc(); return; }
+    if(v==='CE'){ calcValor="0"; calcLimparDisplay=false; atualizarDisplayCalc(); return; }
+    if(v==='='){ if(calcOperador&&calcValorAnterior!==null){ let a=parseFloat(calcValor), b=parseFloat(calcValorAnterior), r; switch(calcOperador){ case'+':r=b+a;break; case'-':r=b-a;break; case'*':r=b*a;break; case'/':r=a!==0?b/a:0;break; default:r=a; } calcValor=r.toString(); calcOperador=null; calcValorAnterior=null; calcLimparDisplay=true; atualizarDisplayCalc(); } return; }
+    if(['+','-','*','/'].includes(v)){ calcOperador=v; calcValorAnterior=calcValor; calcLimparDisplay=true; return; }
+    if(v==='.'){ if(!calcValor.includes('.')) calcValor+='.'; atualizarDisplayCalc(); return; }
+    if(calcLimparDisplay){ calcValor=v; calcLimparDisplay=false; } else { calcValor=calcValor==="0"?v:calcValor+v; }
+    atualizarDisplayCalc();
+}
+
+// INICIAR
+precosMercado = { "Cabo 2.5mm":2.5, "Tomada 10A":7.5, "Disjuntor 20A":15 };
+</script>
+</body>
+</html>
